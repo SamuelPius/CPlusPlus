@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# ensure we have a command-line argument
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <device_id>"
+  exit -1
+fi
+
+# select a site
+site=$( zcSelectSite )
+
+# if we have a site
+if [ ! -z "$site" ]; then
+  # send the event to the appropriate site manager
+  device=$1
+  message="Generating event for $device @ $site"
+  echo "$message"
+  logger "$message"
+  zcSendCommand ipc://@/$site/SiteManager EVENT $( date --utc +%s%3N ) \
+        $device 2 > /dev/null
+
+  # clear the event
+  zcSendCommand ipc://@/$site/SiteManager EVENT $( date --utc +%s%3N ) \
+        $device 0 > /dev/null
+fi
+

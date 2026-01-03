@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# ensure we have a command-line argument
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <iface>"
+  exit -1
+fi
+
+# extract the IP address of the specified interface
+ip --oneline --family inet address show | \
+  awk '/'"$1"'/ { split($4, addr, "/"); print addr[1]; }'
+

@@ -1,0 +1,231 @@
+//
+// Configuration for the Vehicle Detector application - site 1002
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // vehicle detector
+  {
+    class = "detector",                 // module class
+    lanes = 7,                          // number of travel lanes
+    leftShoulder = false,                // left shoulder lane exists
+    rightShoulder = true,               // right shoulder lane exists
+  },
+
+  // lane 1 primary scanner
+  {
+    class = "lms511",
+    lane = 1,
+    addr = "172.16.122.68",
+    sendFields = true,
+    activeLow = true,
+    height = 635,
+    laneWidth = 382,
+  },
+
+  // lane 12 primary scanner
+  {
+    class = "lms511",
+    lane = 12,
+    addr = "172.16.122.69",
+    sendFields = true,
+    activeLow = true,
+    height = 641,
+    laneWidth = 382,
+  },
+
+  // lane 12 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 12,
+    addr = "172.16.122.70",
+    activeLow = true,
+  },
+
+  // lane 2 primary scanner
+  {
+    class = "lms511",
+    lane = 2,
+    addr = "172.16.122.71",
+    sendFields = true,
+    activeLow = true,
+    height = 644,
+    laneWidth = 370,
+  },
+
+  // lane 23 primary scanner
+  {
+    class = "lms511",
+    lane = 23,
+    addr = "172.16.122.72",
+    sendFields = true,
+    activeLow = true,
+    height = 647,
+    laneWidth = 370,
+  },
+
+  // lane 23 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 23,
+    addr = "172.16.122.73",
+    activeLow = true,
+  },
+
+  // lane 3 primary scanner
+  {
+    class = "lms511",
+    lane = 3,
+    addr = "172.16.122.74",
+    sendFields = true,
+    activeLow = true,
+    height = 649,
+    laneWidth = 370,
+  },
+
+  // lane 34 primary scanner
+  {
+    class = "lms511",
+    lane = 34,
+    addr = "172.16.122.75",
+    sendFields = true,
+    activeLow = true,
+    height = 652,
+    laneWidth = 370,
+  },
+
+  // lane 34 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 34,
+    addr = "172.16.122.76",
+    activeLow = true,
+  },
+
+  // lane 4 primary scanner
+  {
+    class = "lms511",
+    lane = 4,
+    addr = "172.16.122.77",
+    sendFields = true,
+    activeLow = true,
+    height = 658,
+    laneWidth = 371,
+  },
+
+  // lane 45 primary scanner
+  {
+    class = "lms511",
+    lane = 45,
+    addr = "172.16.122.78",
+    sendFields = true,
+    activeLow = true,
+    height = 660,
+    laneWidth = 371,
+  },
+
+  // lane 45 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 45,
+    addr = "172.16.122.79",
+    activeLow = true,
+  },
+
+  // lane 5 primary scanner
+  {
+    class = "lms511",
+    lane = 5,
+    addr = "172.16.122.80",
+    sendFields = true,
+    activeLow = true,
+    height = 663,
+    laneWidth = 372,
+  },
+
+  // lane 56 primary scanner
+  {
+    class = "lms511",
+    lane = 56,
+    addr = "172.16.122.81",
+    sendFields = true,
+    activeLow = true,
+    height = 667,
+    laneWidth = 372,
+  },
+
+  // lane 56 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 56,
+    addr = "172.16.122.82",
+    activeLow = true,
+  },
+
+  // lane 6 primary scanner
+  {
+    class = "lms511",
+    lane = 6,
+    addr = "172.16.122.83",
+    sendFields = true,
+    activeLow = true,
+    height = 669,
+    laneWidth = 371,
+  },
+
+  // lane 67 primary scanner
+  {
+    class = "lms511",
+    lane = 67,
+    addr = "172.16.122.84",
+    sendFields = true,
+    activeLow = true,
+    height = 677,
+    laneWidth = 371,
+  },
+
+  // lane 67 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 67,
+    addr = "172.16.122.85",
+    activeLow = true,
+  },
+
+  // lane 7 primary scanner
+  {
+    class = "lms511",
+    lane = 7,
+    addr = "172.16.122.86",
+    sendFields = true,
+    activeLow = true,
+    height = 681,
+    laneWidth = 380,
+  },
+
+  // lane 99 primary scanner
+  {
+    class = "lms511",
+    lane = 99,
+    addr = "172.16.122.87",
+    sendFields = true,
+    activeLow = true,
+    height = 681,
+    laneWidth = 458,
+  },
+
+  // lane 99 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 99,
+    addr = "172.16.122.88",
+    activeLow = true,
+    checkInterval = 900,
+  },
+
+)

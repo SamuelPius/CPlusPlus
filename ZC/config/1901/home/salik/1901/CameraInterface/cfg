@@ -1,0 +1,181 @@
+//
+// Configuration for the Camera Interface application - site 1901
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // camera manager
+  {
+    class = "jaimgr",
+  },
+
+  // left shoulder rear camera
+  {
+    class = "jaicam",
+    lane = 0,
+    addr = "172.16.141.2",
+  },
+
+  // left shoulder front camera
+  {
+    class = "jaicam",
+    lane = 0,
+    addr = "172.16.141.13",
+    front = true,
+  },
+
+  // lane 1 rear camera
+  {
+    class = "jaicam",
+    lane = 1,
+    addr = "172.16.141.3",
+  },
+
+  // lane 1 front camera
+  {
+    class = "jaicam",
+    lane = 1,
+    addr = "172.16.141.14",
+    front = true,
+  },
+
+  // lane 2 rear camera
+  {
+    class = "jaicam",
+    lane = 2,
+    addr = "172.16.141.4",
+  },
+
+  // lane 2 front camera
+  {
+    class = "jaicam",
+    lane = 2,
+    addr = "172.16.141.15",
+    front = true,
+  },
+
+  // lane 3 rear camera
+  {
+    class = "jaicam",
+    lane = 3,
+    addr = "172.16.141.5",
+  },
+
+  // lane 3 front camera
+  {
+    class = "jaicam",
+    lane = 3,
+    addr = "172.16.141.16",
+    front = true,
+  },
+
+  // lane 4 rear camera
+  {
+    class = "jaicam",
+    lane = 4,
+    addr = "172.16.141.6",
+  },
+
+  // lane 4 front camera
+  {
+    class = "jaicam",
+    lane = 4,
+    addr = "172.16.141.17",
+    front = true,
+  },
+
+  // lane 5 rear camera
+  {
+    class = "jaicam",
+    lane = 5,
+    addr = "172.16.141.7",
+  },
+
+  // lane 5 front camera
+  {
+    class = "jaicam",
+    lane = 5,
+    addr = "172.16.141.18",
+    front = true,
+  },
+
+  // lane 6 rear camera
+  {
+    class = "jaicam",
+    lane = 6,
+    addr = "172.16.141.8",
+  },
+
+  // lane 6 front camera
+  {
+    class = "jaicam",
+    lane = 6,
+    addr = "172.16.141.19",
+    front = true,
+  },
+
+  // lane 7 rear camera
+  {
+    class = "jaicam",
+    lane = 7,
+    addr = "172.16.141.9",
+  },
+
+  // lane 7 front camera
+  {
+    class = "jaicam",
+    lane = 7,
+    addr = "172.16.141.20",
+    front = true,
+  },
+
+  // lane 8 rear camera
+  {
+    class = "jaicam",
+    lane = 8,
+    addr = "172.16.141.10",
+  },
+
+  // lane 8 front camera
+  {
+    class = "jaicam",
+    lane = 8,
+    addr = "172.16.141.21",
+    front = true,
+  },
+
+  // lane 9 rear camera
+  {
+    class = "jaicam",
+    lane = 9,
+    addr = "172.16.141.11",
+  },
+
+  // lane 9 front camera
+  {
+    class = "jaicam",
+    lane = 9,
+    addr = "172.16.141.22",
+    front = true,
+  },
+
+  // right shoulder rear camera
+  {
+    class = "jaicam",
+    lane = 99,
+    addr = "172.16.141.12",
+  },
+
+  // right shoulder front camera
+  {
+    class = "jaicam",
+    lane = 99,
+    addr = "172.16.141.23",
+    front = true,
+  }
+)

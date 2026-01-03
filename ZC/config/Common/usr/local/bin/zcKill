@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# ensure we have a command-line argument
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <site>"
+  exit -1
+fi
+
+# find and log running sites
+sites=`zcSites`
+echo `hostname`": sites running:" >&2
+echo "$sites" | sed -e 's/^/\t/;' >&2
+
+# if the specified site is running
+site=$1
+if [[ $sites = *$site* ]]; then
+  # ask for confirmation
+  echo "" >&2
+  read -p `hostname`": kill site $site: are you sure? [y/N] " ok
+  if [[ $ok = y* ]] || [[ $ok = Y* ]]; then
+    # kill the site
+    echo "Killing site $site"
+    zcSendCommand ipc://@/NodeManager KILL $site/SiteManager
+  fi
+else
+  # site not running
+  echo "" >&2
+  echo `hostname`": error: site $site not running on this node" >&2
+fi
+

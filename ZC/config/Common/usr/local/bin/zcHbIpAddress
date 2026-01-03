@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# find the IP address of the heartbeat interface
+zcIfIpAddress "hb|bond1"
+

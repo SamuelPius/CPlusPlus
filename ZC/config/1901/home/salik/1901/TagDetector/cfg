@@ -1,0 +1,48 @@
+//
+// Configuration for the Tag Detector application - site 1901
+//
+
+
+// log level
+logLevel = "INFO"
+
+// driver log file
+stdout = "1901/TagDetector/e6.log"
+
+// modules
+modules = (
+
+  // tag detector
+  {
+    class = "tagdetector",
+    rdcfg = "1901/TagDetector/rd.cfg",
+    readerMode = 89,
+    readers = (
+      { task = "avi00", lane =  0 },
+      { task = "avi01", lane =  1 },
+      { task = "avi12", lane = 12 },
+      { task = "avi02", lane =  2 },
+      { task = "avi23", lane = 23 },
+      { task = "avi03", lane =  3 },
+      { task = "avi34", lane = 34 },
+      { task = "avi04", lane =  4 },
+      { task = "avi45", lane = 45 },
+      { task = "avi05", lane =  5 },
+      { task = "avi56", lane = 56 },
+      { task = "avi06", lane =  6 },
+      #{ task = "avi67", lane = 67 },
+      { task = "avi07", lane =  7 },
+      { task = "avi78", lane = 78 },
+      { task = "avi08", lane =  8 },
+      { task = "avi89", lane = 89 },
+      { task = "avi09", lane =  9 },
+      { task = "avi99", lane = 99 },
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",
+    forParent = [ "GETBLACKLIST" ],
+  },
+)

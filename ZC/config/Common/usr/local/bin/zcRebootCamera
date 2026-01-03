@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# ensure we have two command-line arguments
+if [ "$#" -ne 2 ] || ([ "$2" != "F" ] && [ "$2" != "R" ]); then
+  echo "Usage: $0 <lane> <F|R>"
+  exit -1
+fi
+
+# select a site
+site=`zcSelectSite`
+
+# if we have a site
+if [ ! -z "$site" ]; then
+  # send the reboot command to the appropriate camera module
+  lane=`printf "%02d" $1`
+  type=$2
+  camera=Camera${lane}${type}
+  echo "Rebooting $camera at site $site"
+  zcSendCommand ipc://@/$site/CameraInterface ${camera}_REBOOT
+fi
+

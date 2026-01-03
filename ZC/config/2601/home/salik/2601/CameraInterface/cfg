@@ -1,0 +1,73 @@
+//
+// Configuration for the Camera Interface application - site 2601
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // camera manager
+  {
+    class = "jaimgr",                   // module class
+  },
+
+  // lane 0 camera
+  {
+    class = "jaicam",
+    lane = 0,
+    addr = "172.16.137.16"
+  },
+
+  // lane 1 camera
+  {
+    class = "jaicam",
+    lane = 1,
+    addr = "172.16.137.17"
+  },
+
+  // lane 2 camera
+  {
+    class = "jaicam",
+    lane = 2,
+    addr = "172.16.137.18"
+  },
+
+  // lane 3 camera
+  {
+    class = "jaicam",
+    lane = 3,
+    addr = "172.16.137.19"
+  },
+
+  // lane 4 camera
+  {
+    class = "jaicam",
+    lane = 4,
+    addr = "172.16.137.20"
+  },
+
+  // lane 5 camera
+  {
+    class = "jaicam",
+    lane = 5,
+    addr = "172.16.137.21"
+  },
+
+  // lane 6 camera
+  {
+    class = "jaicam",
+    lane = 6,
+    addr = "172.16.137.22"
+  },
+
+  // lane 7 camera
+  {
+    class = "jaicam",
+    lane = 7,
+    addr = "172.16.137.23"
+  },
+
+)

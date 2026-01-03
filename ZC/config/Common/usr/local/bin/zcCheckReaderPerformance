@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+
+import argparse
+import datetime
+import re
+import subprocess
+import sys
+import syslog
+
+
+# constants
+MAX_READ_DISTANCE = 2.0
+MISS_WARNING = 0.5
+MISS_SEVERE = 1.0
+COUNT_ZERO_WARNING = 2.0
+COUNT_ZERO_SEVERE = 4.0
+MIN_TAGS_IN_LANE = 1000
+
+LANE_IDS = {
+    '0201': [     1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,               ],
+    '0202': [     1, 12, 2, 23, 3, 34, 4, 45, 5,                             ],
+    '0901': [     1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,             99],
+    '0902': [     1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,             99],
+    '1001': [     1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,             99],
+    '1002': [     1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,             99],
+    '1501': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,               99],
+    '1502': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,               99],
+    '1601': [   1, 12, 2, 23, 3, 34, 4, 45, 5,                               ],
+    '1602': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6,                      99],
+    '1701': [0, 1, 12, 2, 23, 3, 34, 4,                                    99],
+    '1702': [0, 1, 12, 2, 23, 3, 34, 4,                                    99],
+    '1801': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,               99],
+    '1802': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7, 78, 8,        99],
+    '1901': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, -1, 7, 78, 8, 89, 9, 99],
+    '1902': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7, 78, 8,        99],
+    '2001': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6,                      99],
+    '2002': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6, 67, 7,               99],
+    '2601': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, -1, 6, 67, 7,                 ],
+    '2602': [0, 1, 12, 2, 23, 3, 34, 4, 45, 5, 56, 6,                      99],
+}
+
+
+#
+# Args - process command-line arguments
+#
+class Args(object):
+    def __init__(self):
+        # do the base class initialisation
+        super().__init__()
+
+        # create the parser
+        self._parser = argparse.ArgumentParser()
+
+        # specify the site
+        self._parser.add_argument('-s', '--site', help='site ID, PPZZ format')
+
+        # specify the date
+        self._parser.add_argument('-D', '--date', help='date, YYYYMMDD format')
+
+        # specify the input filename
+        self._parser.add_argument('-f', '--file', help='input filename')
+
+        # include detailed information about missed tags
+        self._parser.add_argument('-d', '--detail', action='store_true',
+            help='include detailed tag information')
+
+        # output the report regardless of reader performance
+        self._parser.add_argument('-r', '--report', action='store_true',
+            help='always produce the report')
+
+        # parse command line arguments
+        self._parser.parse_args(namespace=self)
+
+
+def _get_filenames(args):
+    # if a filename was specified, use it
+    if args.file:
+        return [args.file]
+
+    # if no date specified, use yesterday's date
+    if not args.date:
+        yesterday = datetime.datetime.now() - datetime.timedelta(days=1)
+        date = yesterday.strftime('%Y%m%d')
+    else:
+        date = args.date
+
+    # if a site was specified
+    if args.site:
+        # make sure it exists
+        if args.site not in LANE_IDS:
+            print('Warning: unknown site {}'.format(args.site), file=sys.stderr)
+            exit(-1)
+
+        # return the filename
+        return ['/var/log/ZC-{}.log-{}'.format(args.site, date)]
+
+    # get the PID(s) of the SiteManager process(es)
+    try:
+        cmd = ['pgrep', '-f', 'SiteManager']
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+        pids = proc.communicate()[0].split()
+    except ValueError:
+        # no site running - quit quietly
+        exit(0)
+
+    # iterate through the PIDs
+    filenames = []
+    for pid in pids:
+        # extract site ID from command line and generate the filename
+        with open('/proc/{}/cmdline'.format(int(pid)), 'r') as f:
+            site = f.readline().split('\0')[1][:4]
+            filenames += ['/var/log/ZC-{}.log-{}'.format(site, date)]
+
+    # return the filenames
+    return filenames
+
+
+#
+# Process a log stream for a site
+#
+def _process(stream, site, args):
+    # get list of lane IDs
+    lane_ids = LANE_IDS[site]
+
+    # initialise lane structure
+    lanes = [None] * 100
+    for lane_id in lane_ids:
+        lanes[lane_id] = { 'seen': 0, 'missed': 0, 'vehicles': 0,
+                          'countZero': 0, 'tags': {} }
+        lanes[lane_id]['pos'] = (lane_id if (lane_id >= 1 and lane_id <= 9)
+            else 0.5 if lane_id == 0
+            else lane_ids[-2] + 0.5 if lane_id == 99
+            else int(lane_id / 10) + 0.5)
+
+    # iterate through the log data
+    for line in stream:
+        # check for tag
+        m = re.search(r'Reader(..)\]: (.*) <([^>]+)>'
+            r'(?: seen, count is (\d+))?(?:, seen count (\d+))?', line)
+        if m:
+            # extract info
+            lane_id = int(m.group(1))
+
+            # make sure the lane exists
+            if not lanes[lane_id]:
+                continue
+
+            # extract the rest of the data
+            op = m.group(2)
+            tag = m.group(3)
+
+            # if a new tag
+            if op == 'New tag':
+                # increment the number of tags seen in the lane
+                lanes[lane_id]['seen'] += 1
+
+                # add the tag to the lane, with a seen count of 1
+                lanes[lane_id]['tags'][tag] = 1
+
+            # else if a seen count
+            elif op == 'Tag':
+                # update the seen count
+                count = int(m.group(4))
+                lanes[lane_id]['tags'][tag] = count
+
+            # else if flushed/correlated
+            else:
+                # if correlated
+                if op == 'Correlated tag':
+                    # increment number of vehicles
+                    lanes[lane_id]['vehicles'] += 1
+
+                    # check the seen count
+                    count = int(m.group(5))
+                    if count == 0:
+                        # increment count zero
+                        lanes[lane_id]['countZero'] += 1
+
+                # compute the tag CoG
+                numer = 0
+                denom = 0
+                for lane_id in lane_ids:
+                    if tag in lanes[lane_id]['tags']:
+                        count = lanes[lane_id]['tags'][tag]
+                        numer += lanes[lane_id]['pos'] * count
+                        denom += count
+                cog = numer / denom if denom else 0
+
+                # remove any distant reads
+                for lane_id in lane_ids:
+                    if (abs(cog - lanes[lane_id]['pos']) > MAX_READ_DISTANCE and
+                            tag in lanes[lane_id]['tags']):
+                        #print('Ignoring distant read of tag <{}>, CoG {:.2f} '
+                        #    'in lane {:02}'.format(tag, cog, lane_id))
+                        del lanes[lane_id]['tags'][tag]
+
+                # check for a miss in the "internal" lanes
+                seen = False
+                possibly_missed = []
+                for lane_id in lane_ids:
+                    # if the lane is an island
+                    if lane_id < 0:
+                        # new section - clear seen flag and miss list
+                        seen = False
+                        possibly_missed = []
+
+                    # else check if the tag was seen in the lane
+                    elif tag in lanes[lane_id]['tags']:
+                        # increment the miss count in any missed lanes
+                        for miss_id in possibly_missed:
+                            # record the miss
+                            if args.detail:
+                                print('Reader{:02} missed tag <{}>, '
+                                      'CoG {:.2f}'.format(miss_id, tag, cog))
+                            lanes[miss_id]['missed'] += 1
+
+                        # clear the possibly missed list
+                        possibly_missed = []
+
+                        # we have seen the tag
+                        seen = True
+
+                        # remove the tag from the lane
+                        del lanes[lane_id]['tags'][tag]
+
+                    # else if we have previously seen the tag
+                    elif seen:
+                        # add the lane to the possibly missed list
+                        possibly_missed.append(lane_id)
+
+        else:
+            # check for tag
+            m = re.search(r'Reader(..)\]: No matching tag', line)
+            if m:
+                # extract info
+                lane_id = int(m.group(1))
+
+                # increment number of vehicles
+                try:
+                    lanes[lane_id]['vehicles'] += 1
+                except TypeError:
+                    # lane doesn't exist - ignore
+                    pass
+
+
+    # return the lane data
+    return lanes
+
+
+def _report(stats, site, args):
+    # get list of lane IDs
+    lane_ids = LANE_IDS[site]
+
+    # create container for text
+    text = [None] * 100
+
+    # check for degraded readers
+    report = args.report
+    for lane_id in lane_ids:
+        # compute seen count zero as percentage of vehicles
+        vehicles = stats[lane_id]['vehicles']
+        if stats[lane_id]['vehicles']:
+            count_zero_pc = 100.0 * stats[lane_id]['countZero'] / vehicles
+        else:
+            count_zero_pc = 0
+
+        # check seen count zero percentage against thresholds
+        severity = 0
+        if count_zero_pc > COUNT_ZERO_SEVERE:
+            severity = 2
+        elif count_zero_pc > COUNT_ZERO_WARNING:
+            severity = 1
+
+        # find total number of tags seen or missed
+        total = stats[lane_id]['seen'] + stats[lane_id]['missed']
+        if total:
+            # if not shoulder
+            if lane_id not in (0, 99):
+                # compute miss percentage
+                misspc = 100.0 * stats[lane_id]['missed'] / total
+
+                # check against thresholds
+                if total >= MIN_TAGS_IN_LANE:
+                    if misspc > MISS_SEVERE:
+                        severity = 2
+                    elif misspc > MISS_WARNING and severity != 2:
+                        severity = 1
+        else:
+            misspc = 0
+
+        # check the severity
+        if severity:
+            report = True
+            level  = '        ' + ('SEVERE' if severity == 2 else 'WARNING')
+        else:
+            level = ''
+
+        # if shoulder
+        if lane_id in (0, 99):
+            # generate the report text with count zero percentage only
+            text[lane_id] = ('Reader{:02}             {:.2f}%{}'
+                .format(lane_id, count_zero_pc, level))
+        else:
+            # generate the report text with miss and count zero
+            text[lane_id] = ('Reader{:02}    {:.2f}%    {:.2f}%{}'
+                .format(lane_id, misspc, count_zero_pc, level))
+
+        # log the report text
+        syslog.syslog(text[lane_id])
+
+    # if we are reporting
+    if report:
+        # if we were including detail, write a blank line
+        if args.detail:
+            print()
+
+        # write the title
+        print('Reader Performance Report - site {}'.format(site))
+        print('-------------------------------------')
+
+        # write the report
+        for lane_id in lane_ids:
+            if lane_id >= 0:
+                print(text[lane_id])
+
+
+#
+# Main function
+#
+def main():
+    # parse the command-line arguments
+    args = Args()
+
+    # determine which files to look at
+    filenames = _get_filenames(args)
+
+    # iterate through the files
+    for filename in filenames:
+        # extract the site ID
+        site = re.search("ZC-(.{4})", filename).group(1)
+        try:
+            # open and process the log file
+            with open(filename) as f:
+                stats = _process(f, site, args)
+        except FileNotFoundError:
+            print('Warning: {} not found'.format(filename), file=sys.stderr)
+            exit(-2)
+
+        # generate the report
+        _report(stats, site, args)
+
+
+#
+# Entry point
+#
+if __name__ == '__main__':
+    main()
+

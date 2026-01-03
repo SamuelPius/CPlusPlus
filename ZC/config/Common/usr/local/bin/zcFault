@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+
+from __future__ import print_function
+
+import argparse
+import subprocess
+import time
+import zmq
+
+
+#
+# the Location class - contains the list of devices for a location
+#
+class Location(object):
+  def __init__(self, params):
+    # create the device list
+    self.devices = []
+
+    # if we have a shelter
+    if params.shelt:
+      # add the ZCs and UPS
+      self.devices += ['ZCA', 'ZCB', 'UPS1', 'UPS2']
+
+    # if we have lanes
+    if params.lanes:
+      # add the Site Manager
+      self.devices.append('SiteManager')
+
+      # make lists for readers, scanners, and cameras
+      readers = []
+      scanners = []
+      cameras = []
+  
+      # process the left shoulder
+      if params.leftsh:
+        readers.append('Reader00')
+        scanners.append('Scanner00E')
+        scanners.append('Scanner00X')
+        cameras.append('Camera00R')
+        if params.front:
+          cameras.append('Camera00F')
+  
+      # process the first travel lane
+      readers.append('Reader01')
+      scanners.append('Scanner01E')
+      cameras.append('Camera01R')
+      if params.front:
+        cameras.append('Camera01F')
+  
+      # process the subsequent straddle and travel lanes
+      for lane in range(1, params.lanes):
+        readers.append('Reader{}{}'.format(lane, lane + 1))
+        readers.append('Reader{:02}'.format(lane + 1))
+        scanners.append('Scanner{}{}E'.format(lane, lane + 1))
+        scanners.append('Scanner{}{}X'.format(lane, lane + 1))
+        scanners.append('Scanner{:02}E'.format(lane + 1))
+        cameras.append('Camera{:02}R'.format(lane + 1))
+        if params.front:
+          cameras.append('Camera{:02}F'.format(lane + 1))
+  
+      # process the right shoulder
+      if params.rightsh:
+        readers.append('Reader99')
+        scanners.append('Scanner99E')
+        scanners.append('Scanner99X')
+        cameras.append('Camera99R')
+        if params.front:
+          cameras.append('Camera99F')
+  
+      # add the readers, scanners, and cameras to the device list
+      self.devices += readers + scanners + cameras
+
+
+#
+# the LocationParams class - contains parameters for a location
+#
+class LocationParams(object):
+  def __init__(self, lanes, leftsh, rightsh, front, shelt):
+    # store the parameters
+    self.lanes = lanes
+    self.leftsh = leftsh
+    self.rightsh = rightsh
+    self.front = front
+    self.shelt = shelt
+
+
+#
+# define the location parameters
+#
+LOCATIONS = {
+  #                      lanes leftsh rightsh front  shelt
+  #                      ----- ------ ------- -----  -----
+  '0201': LocationParams(  7,  False, False,  False, True ),
+  '0202': LocationParams(  5,  False, False,  False, True ),
+  '0901': LocationParams(  7,  False, True ,  False, True ),
+  '0902': LocationParams(  7,  False, True ,  False, True ),
+  '1001': LocationParams(  7,  False, True ,  False, True ),
+  '1002': LocationParams(  7,  False, True ,  False, True ),
+  '1501': LocationParams(  7,  True , True ,  False, True ),
+  '1502': LocationParams(  7,  True , True ,  False, True ),
+  '1601': LocationParams(  5,  False, False,  False, True ),
+  '1602': LocationParams(  6,  True , True ,  False, True ),
+  '1701': LocationParams(  4,  True , True ,  False, True ),
+  '1702': LocationParams(  4,  True , True ,  False, True ),
+  '1800': LocationParams(  0,  False, False,  False, True ),
+  '1801': LocationParams(  7,  True , True ,  True , False),
+  '1802': LocationParams(  8,  True , True ,  True , False),
+  '1901': LocationParams(  9,  True , True ,  True , True ),
+  '1902': LocationParams(  8,  True , True ,  True , True ),
+  '2000': LocationParams(  0,  False, False,  False, True ),
+  '2001': LocationParams(  6,  True , True ,  True , False),
+  '2002': LocationParams(  7,  True , True ,  True , False),
+  '2601': LocationParams(  7,  True , False,  False, True ),
+  '2602': LocationParams(  6,  True , True ,  False, True ),
+}
+
+
+#
+# define the fault codes for each type of device
+#
+FAULTS = {
+  'Re': [
+    'AMTECH.01', 'AMTECH.02', 'AMTECH.03', 'AMTECH.05', 'AMTECH.06',
+    'AMTECH.07', 'AMTECH.09', 'AMTECH.17', 'AMTECH.18', 'AMTECH.19',
+    'AMTECH.20', 'AMTECH.21', 'AMTECH.22', 'AMTECH.23', 'AMTECH.24',
+    'AMTECH.25', 'AMTECH.26', 'AMTECH.27', 'AMTECH.28', 'AMTECH.29',
+    'AMTECH.30', 'AMTECH.31', 'AMTECH.32', 'AMTECH.33', 'AMTECH.40',
+    'AMTECH.41', 'AMTECH.42', 'AMTECH.43', 'AMTECH.44', 'AMTECH.45',
+    'AMTECH.46', 'AMTECH.47', 'AMTECH.48', 'AMTECH.49', 'AMTECH.50',
+    'AMTECH.51', 'AMTECH.52', 'AMTECH.53', 'AMTECH.54', 'AMTECH.55',
+    'AMTECH.56', 'AMTECH.57', 'AMTECH.58', 'AMTECH.59', 'AMTECH.60',
+    'AMTECH.61', 'AMTECH.62', 'AMTECH.63', 'AMTECH.64',
+    'ZC.A.01',   'ZC.A.02',
+  ],
+  'Sc': [
+    'ZC.S.00',   'ZC.S.01',   'ZC.S.02',   'ZC.S.03',   'ZC.S.04',
+  ],
+  'Ca': [
+    'JAI.01',    'JAI.02',    'JAI.03',    'JAI.04',    'JAI.05',
+    'JAI.06',    'JAI.07',    'JAI.08',    'JAI.09',    'JAI.10',
+    'JAI.11',    'JAI.12',    'JAI.13',    'JAI.14',    'JAI.15',
+    'JAI.16',    'JAI.20',    'JAI.22',    'JAI.23',    'JAI.24',
+    'JAI.25',    'JAI.26',    'JAI.27',    'JAI.30',    'JAI.31',
+    'JAI.32',    'JAI.33',    'JAI.34',    'JAI.35',    'JAI.36',
+    'JAI.37',    'JAI.38',    'JAI.40',    'JAI.41',    'JAI.42',
+    'JAI.43',    'JAI.44',    'JAI.48',    'JAI.49',    'JAI.51',
+    'JAI.52',    'JAI.53',    'JAI.54',    'JAI.55',    'JAI.56',
+    'JAI.57',    'JAI.58',    'JAI.59',    'JAI.60',    'JAI.61',
+    'JAI.62',    'JAI.63',    'JAI.65',    'JAI.66',    'JAI.67',
+    'ZC.V.00',   'ZC.V.01',   'ZC.V.02',
+  ],
+  'UP': [
+    'APC.0107',  'APC.0109',  'APC.010F',  'APC.0114',  'APC.012A',
+    'APC.0165',  'APC.0201',  'APC.020F',  'APC.0215',  'APC.0217',
+    'APC.0A11',  'APC.0A13',  'APC.0A21',
+  ],
+  'ZC': [
+    'ZC.N.00',
+  ],
+  'Si': [
+    'ZC.F.00',
+  ],
+}
+
+
+#
+# Args - process command-line arguments
+#
+class Args(object):
+  def __init__(self):
+    # create the parser
+    self._parser = argparse.ArgumentParser()
+
+    # specify the device
+    self._parser.add_argument('device', help='device ID, or ALL')
+
+    # specify the fault code
+    self._parser.add_argument('-f', '--fault', help='fault code, or ALL')
+
+    # specify the location
+    self._parser.add_argument('-l', '--loc', help='location')
+
+    # clear the fault(s)
+    self._parser.add_argument('-c', '--clear', action='store_true',
+      help='clear the fault(s)')
+
+    # parse command line arguments
+    self._parser.parse_args(namespace=self)
+
+
+#
+# Main function
+#
+def main():
+  # parse the command-line arguments
+  args = Args()
+
+  # if no location specified
+  if not args.loc:
+    # get the PID of the SiteManager process
+    try:
+      ps = subprocess.Popen(['pgrep', '-f', 'SiteManager'],
+        stdout=subprocess.PIPE)
+      pid = int(ps.communicate()[0])
+    except ValueError:
+      # no site running, and no location specified
+      print('Please specify location', file=sys.stderr)
+      exit(1)
+
+    # extract site ID from command line
+    with open('/proc/{}/cmdline'.format(pid), 'r') as f:
+      args.loc = f.readline().split('\0')[1][:4]
+
+  # create the location
+  try:
+    location = Location(LOCATIONS[args.loc])
+  except KeyError:
+    print('Unknown location: {}'.format(args.loc))
+    exit(1)
+
+  # derive the message type
+  message_type = 'FAULT_CLEARED' if args.clear else 'FAULT_DETECTED'
+
+  # connect to the Node Manager
+  ctx = zmq.Context.instance()
+  sock = ctx.socket(zmq.REQ)
+  sock.connect('ipc://@/NodeManager')
+
+  # if all devices was specified
+  if args.device == 'ALL':
+    # store the list of devices for the location
+    devices = location.devices
+
+  # else if the specified device does not exist
+  elif args.device not in location.devices:
+    # give up
+    print('Unknown device {}.{}'.format(args.loc, args.device))
+    exit(1)
+
+  # otherwise, we're going for a single device
+  else:
+    devices = [args.device]
+
+  # iterate through the devices
+  for device in devices:
+    # get the list of faults for the device
+    possible_faults = FAULTS[device[:2]]
+
+    # if no fault was specified
+    if not args.fault:
+      # use the first fault
+      faults = [possible_faults[0]]
+
+    # else if all faults was specified
+    elif args.fault == 'ALL':
+      # use all faults
+      faults = possible_faults
+
+    # else if the specified fault does not exist
+    elif args.fault not in possible_faults:
+      # don't generate any faults
+      faults = []
+
+    # otherwise, use the single fault
+    else:
+      faults = [args.fault]
+
+    # iterate through the faults
+    for fault in faults:
+      # split the fault code into vendor and code
+      vendor, code = fault.split('.', 1)
+
+      # generate a timestamp and send the message
+      ts = str(int(time.time() * 1000.0))
+      msg = [message_type, args.loc, device, code, ts, vendor]
+      sock.send_multipart([i.encode() for i in msg])
+
+      # receive the response
+      sock.recv_multipart()
+
+
+#
+# Entry point
+#
+if __name__ == '__main__':
+    main()
+

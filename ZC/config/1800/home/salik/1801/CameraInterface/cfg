@@ -1,0 +1,151 @@
+//
+// Configuration for the Camera Interface application - site 1801
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // camera manager
+  {
+    class = "jaimgr",                   // module class
+  },
+
+  // left shoulder rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 0,                           // lane ID
+    addr = "172.16.140.2",              // camera IP address
+  },
+
+  // left shoulder front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 0,                           // lane ID
+    addr = "172.16.140.12",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 1 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 1,                           // lane ID
+    addr = "172.16.140.3",              // IP address
+  },
+
+  // lane 1 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 1,                           // lane ID
+    addr = "172.16.140.13",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 2 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 2,                           // lane ID
+    addr = "172.16.140.4",              // IP address
+  },
+
+  // lane 2 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 2,                           // lane ID
+    addr = "172.16.140.14",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 3 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 3,                           // lane ID
+    addr = "172.16.140.5",              // IP address
+  },
+
+  // lane 3 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 3,                           // lane ID
+    addr = "172.16.140.15",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 4 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 4,                           // lane ID
+    addr = "172.16.140.6",              // IP address
+  },
+
+  // lane 4 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 4,                           // lane ID
+    addr = "172.16.140.16",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 5 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 5,                           // lane ID
+    addr = "172.16.140.7",              // IP address
+  },
+
+  // lane 5 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 5,                           // lane ID
+    addr = "172.16.140.17",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 6 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 6,                           // lane ID
+    addr = "172.16.140.8",              // IP address
+  },
+
+  // lane 6 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 6,                           // lane ID
+    addr = "172.16.140.18",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // lane 7 rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 7,                           // lane ID
+    addr = "172.16.140.9",              // IP address
+  },
+
+  // lane 7 front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 7,                           // lane ID
+    addr = "172.16.140.19",             // IP address
+    front = True,                       // this is a front camera
+  },
+
+  // right shoulder rear camera
+  {
+    class = "jaicam",                   // module class
+    lane = 99,                          // lane ID
+    addr = "172.16.140.11",             // IP address
+  },
+
+  // right shoulder front camera
+  {
+    class = "jaicam",                   // module class
+    lane = 99,                          // lane ID
+    addr = "172.16.140.21",             // IP address
+    front = True,                       // this is a front camera
+  }
+)

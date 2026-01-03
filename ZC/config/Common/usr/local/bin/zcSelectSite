@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# loop
+while true; do
+  # find running sites
+  sites=`zcSites`
+
+  # switch on number of running sites
+  case `echo $sites | wc -w` in
+    0)
+      # no sites - quit
+      echo `hostname`": no sites running on this node" >&2
+      exit
+      ;;
+
+    1)
+      # one site - output site ID and quit
+      echo $sites
+      exit
+      ;;
+
+    *)
+      # more than one site - ask for selection
+      echo `hostname`": sites running:" >&2
+      echo "$sites" | sed -e 's/^/\t/;' >&2
+      echo "" >&2
+      read -p "Please select a site: " site
+      if [[ $sites = *$site* ]]; then
+        # valid response (site or null) - output result and quit
+        echo $site
+        exit 0
+      else
+        # invalid response - loop back to start
+        echo "" >&2
+        echo `hostname`": error: site $site not running on this node" >&2
+      fi
+      ;;
+
+  esac
+done
+

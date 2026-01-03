@@ -1,0 +1,8 @@
+#!/bin/bash
+
+#
+# Archive yesterday's node log file.
+#
+
+zcArchive /var/log/ZC-Node.log-$( date -d yesterday +%Y%m%d )
+

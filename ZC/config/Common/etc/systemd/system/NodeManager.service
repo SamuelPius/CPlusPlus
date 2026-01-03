@@ -1,0 +1,16 @@
+[Unit]
+Description=Zone Controller Node Manager
+Wants=network-online.target
+After=network.target network-online.target
+
+[Service]
+User=salik
+ExecStart=/home/salik/bin/run.sh
+Restart=always
+RestartSec=15s
+LimitRTPRIO=infinity
+LimitCORE=infinity
+
+[Install]
+WantedBy=multi-user.target
+

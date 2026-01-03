@@ -1,0 +1,33 @@
+//
+// Configuration for the Tag Detector application - site TEST
+//
+
+
+// log level
+logLevel = "INFO"
+
+// driver log file
+stdout = "TEST/TagDetector/e6.log"
+
+// modules
+modules = (
+
+  // tag detector
+  {
+    class = "tagdetector",              // module class
+    rdcfg = "TEST/TagDetector/rd.cfg",  // reader configuration file
+    clientPort = 59900,
+    noDrivers = true,
+    readers = (                         // list of reader tasks
+      { task = "avi1",  lane =  1 },
+      { task = "avi2",  lane = 12 },
+      { task = "avi3",  lane =  2 },
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",                  // module class
+    forParent = [ "GETBLACKLIST" ], // route blacklist request to parent
+  },
+)

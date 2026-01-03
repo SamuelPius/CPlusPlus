@@ -1,0 +1,51 @@
+//
+// Configuration for the Camera Interface application - site TEST
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // camera manager
+  {
+    class = "jaimgr",                   // module class
+  },
+
+  // lane 1 rear camera
+  {
+    class = "jaicam",
+    lane = 1,
+    addr = "172.16.150.60",
+    port = 59951
+  },
+
+  // lane 1 front camera
+  {
+    class = "jaicam",
+    lane = 1,
+    front = true,
+    addr = "172.16.150.60",
+    port = 59952
+  },
+
+  // lane 2 rear camera
+  {
+    class = "jaicam",
+    lane = 2,
+    addr = "172.16.150.60",
+    port = 59953
+  },
+
+  // lane 2 front camera
+  {
+    class = "jaicam",
+    lane = 2,
+    front = true,
+    addr = "172.16.150.60",
+    port = 59954
+  },
+
+)

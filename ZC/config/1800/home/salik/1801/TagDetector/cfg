@@ -1,0 +1,43 @@
+//
+// Configuration for the Tag Detector application - site 1801
+//
+
+
+// log level
+logLevel = "INFO"
+
+// driver log file
+stdout = "1801/TagDetector/e6.log"
+
+// modules
+modules = (
+
+  // tag detector
+  {
+    class = "tagdetector",              // module class
+    rdcfg = "1801/TagDetector/rd.cfg",  // reader configuration file
+    readers = (                         // list of reader tasks:
+      { task = "avi00", lane = 0 },     //   avi00 in left shoulder lane 
+      { task = "avi01", lane = 1 },     //   avi01 in lane 1
+      { task = "avi12", lane = 12 },    //   avi12 in straddle lane 12
+      { task = "avi02", lane = 2 },     //   avi02 in lane 2
+      { task = "avi23", lane = 23 },    //   avi23 in straddle lane 23
+      { task = "avi03", lane = 3 },     //   avi03 in lane 3
+      { task = "avi34", lane = 34 },    //   avi34 in straddle lane 34
+      { task = "avi04", lane = 4 },     //   avi04 in lane 4
+      { task = "avi45", lane = 45 },    //   avi45 in straddle lane 45
+      { task = "avi05", lane = 5 },     //   avi05 in lane 5
+      { task = "avi56", lane = 56 },    //   avi56 in straddle lane 56
+      { task = "avi06", lane = 6 },     //   avi06 in lane 6
+      { task = "avi67", lane = 67 },    //   avi67 in straddle lane 67
+      { task = "avi07", lane = 7 },     //   avi07 in lane 7
+      { task = "avi99", lane = 99 }     //   avi99 in right shoulder lane
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",                  // module class
+    forParent = [ "GETBLACKLIST" ], // route blacklist request to parent
+  },
+)

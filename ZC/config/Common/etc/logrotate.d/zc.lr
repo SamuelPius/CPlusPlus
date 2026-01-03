@@ -1,0 +1,18 @@
+#
+# logrotate rules for Zone Controller applications
+#
+
+/var/log/ZC*.log {
+    dateext
+    dateyesterday
+    daily
+    rotate 90
+    nocompress
+    missingok
+    notifempty
+    create 644
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl kill -s HUP rsyslog.service
+    endscript
+}

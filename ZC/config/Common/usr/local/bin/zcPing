@@ -1,0 +1,80 @@
+#!/bin/bash
+
+# base directory for ZC config
+BASE_DIR=~salik
+
+
+#
+# function to find a list of IP addresses in a config file
+#
+find_ips() {
+  cat $@ | perl -ne '/^[^#]\s*addr\s*=\s*"([\.0-9]+)"/ && print "$1\n"'
+}
+
+
+#
+# function to ping a list of IP addresses
+#
+ping_ips() {
+  for ip in $@; do
+    ping -c 1 -w 1 $ip &> /dev/null
+    if [ $? -ne 0 ]; then
+      tput setaf 1
+      echo "    $ip ping failed"
+      tput sgr0
+    else
+      tput setaf 2
+      echo "    $ip ping passed"
+      tput sgr0
+    fi
+  done
+}
+
+
+#
+# main body starts here
+#
+
+echo ""
+echo "Running ping test..."
+echo ""
+
+# ping cameras
+echo "Cameras"
+ping_ips $( find_ips ${BASE_DIR}/*/CameraInterface/cfg )
+echo ""
+
+# ping scanners
+echo "Scanners"
+ping_ips $( find_ips ${BASE_DIR}/*/VehicleDetector/cfg )
+echo ""
+
+# ping readers
+echo "Readers"
+ping_ips $( cat ${BASE_DIR}/*/TagDetector/rd.cfg | \
+  perl -ne '/^[^#].*io\s+mpi6000\s+net\s+udp\/\d+\/([\.\d]+)\// && print "$1\n"' )
+echo ""
+
+# ping the default gateway
+echo "Default Gateway"
+ping_ips $( ip route show | awk '/^default/{print $3}' )
+echo ""
+
+# ping the NTP servers
+echo "NTP Servers"
+if [[ -r /etc/ntp.conf ]]; then
+  ping_ips $( awk '/^server/{print $2}' /etc/ntp.conf | sort -u )
+fi
+if [[ -r /etc/systemd/timesyncd.conf ]]; then
+  ping_ips $( awk -F= '/^NTP/{print $2}' /etc/systemd/timesyncd.conf | sort -u )
+fi
+echo ""
+
+# ping anything else defined in /etc/hosts
+echo "Others"
+ping_ips $( awk '/^[\.0-9]+/{print $2}' /etc/hosts | sort -u )
+echo ""
+
+# make sure terminal is reset
+tput sgr0
+

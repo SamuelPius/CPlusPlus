@@ -1,0 +1,1 @@
+30 0 * * * root nice /usr/local/bin/zcCheckReaderPerformance

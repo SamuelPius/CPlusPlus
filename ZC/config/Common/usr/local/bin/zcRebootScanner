@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# ensure we have two command-line arguments
+if [ "$#" -ne 2 ] || ([ "$2" != "E" ] && [ "$2" != "X" ]); then
+  echo "Usage: $0 <lane> <E|X>"
+  exit -1
+fi
+
+# select a site
+site=`zcSelectSite`
+
+# if we have a site
+if [ ! -z "$site" ]; then
+  # send the reboot command to the appropriate scanner module
+  lane=`printf "%02d" $1`
+  type=$2
+  scanner=Scanner${lane}${type}
+  echo "Rebooting $scanner at site $site"
+  zcSendCommand ipc://@/$site/VehicleDetector ${scanner}_REBOOT
+fi
+

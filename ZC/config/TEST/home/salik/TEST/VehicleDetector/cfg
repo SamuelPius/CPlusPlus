@@ -1,0 +1,64 @@
+//
+// Configuration for the Vehicle Detector application - site TEST
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // vehicle detector
+  {
+    class = "detector",                 // module class
+    lanes = 2,                          // number of travel lanes
+    triggerMode = 2,                    // generate pre-SOV triggers
+  },
+
+  // lane 1 primary scanner
+  {
+    class = "lms511",
+    lane = 1,
+    addr = "172.16.150.60",
+    port = 59921
+    sendFields = true,
+    activeLow = true,
+    height = 647,
+    laneWidth = 364,
+  },
+
+  // lane 12 primary scanner
+  {
+    class = "lms511",
+    lane = 12,
+    addr = "172.16.150.60",
+    port = 59922,
+    sendFields = true,
+    activeLow = true,
+    height = 649,
+    laneWidth = 364,
+  },
+
+  // lane 12 secondary scanner
+  {
+    class = "lms511fields",
+    lane = 12,
+    addr = "172.16.150.60",
+    port = 59923,
+    activeLow = true,
+  },
+
+  // lane 2 primary scanner
+  {
+    class = "lms511",
+    lane = 2,
+    addr = "172.16.150.60",
+    port = 59924,
+    sendFields = true,
+    activeLow = true,
+    height = 653,
+    laneWidth = 349,
+  },
+
+)

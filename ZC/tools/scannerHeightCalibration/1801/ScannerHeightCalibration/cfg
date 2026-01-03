@@ -1,0 +1,116 @@
+//
+// Configuration for the Scanner Height Calibration tool - site 1801
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // left shoulder primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 0,                           // lane ID
+    addr = "172.16.140.67",             // scanner IP address
+  },
+
+  // lane 1 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 1,                           // lane ID
+    addr = "172.16.140.68",             // scanner IP address
+  },
+
+  // lane 12 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 12,                          // lane ID
+    addr = "172.16.140.69",             // scanner IP address
+  },
+
+  // lane 2 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 2,                           // lane ID
+    addr = "172.16.140.71",             // scanner IP address
+  },
+
+  // lane 23 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 23,                          // lane ID
+    addr = "172.16.140.72",             // scanner IP address
+  },
+
+  // lane 3 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 3,                           // lane ID
+    addr = "172.16.140.74",             // scanner IP address
+  },
+
+  // lane 34 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 34,                          // lane ID
+    addr = "172.16.140.75",             // scanner IP address
+  },
+
+  // lane 4 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 4,                           // lane ID
+    addr = "172.16.140.77",             // scanner IP address
+  },
+
+  // lane 45 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 45,                          // lane ID
+    addr = "172.16.140.78",             // scanner IP address
+  },
+
+  // lane 5 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 5,                           // lane ID
+    addr = "172.16.140.80",             // scanner IP address
+  },
+
+  // lane 56 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 56,                          // lane ID
+    addr = "172.16.140.81",             // scanner IP address
+  },
+
+  // lane 6 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 6,                           // lane ID
+    addr = "172.16.140.83",             // scanner IP address
+  },
+
+  // lane 67 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 67,                          // lane ID
+    addr = "172.16.140.84",             // scanner IP address
+  },
+
+  // lane 7 primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 7,                           // lane ID
+    addr = "172.16.140.86",             // scanner IP address
+  },
+
+  // right shoulder primary scanner
+  {
+    class = "lms511cal",                // module class
+    lane = 99,                          // lane ID
+    addr = "172.16.140.90",             // scanner IP address
+  }
+)

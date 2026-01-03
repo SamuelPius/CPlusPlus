@@ -1,0 +1,19 @@
+image:
+  name: ghcr.io/stephenprocter/zc
+  username: USERNAME
+  password: $GHCR_PASSWORD
+
+pipelines:
+  default:
+    - step:
+        script:
+          - make
+          - ./runTests.sh
+        condition:
+          changesets:
+            includePaths:
+              - "*"
+              - "makefiles/**"
+              - "libraries/**"
+              - "framework/**"
+              - "modules/**"

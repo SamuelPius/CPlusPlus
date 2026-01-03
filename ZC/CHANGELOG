@@ -1,0 +1,272 @@
+
+Version 1.8, 01-Nov-2024
+========================
+ - Error 33 from front cameras (DXBZC-76).
+ - Support locations 19 & 20 (DXBZC-74).
+ - Store front images at start-of-vehicle (DXBZC-73).
+ - Support "island" between two travel lanes (DXBZC-72).
+ - Make ignored camera errors configurable (DXBPTL-30).
+ - Verify JSON entity types when processing HxGN EAM responses (IR# 80334).
+ - Allow specification of reader mode on a per-reader basis.
+
+Version 1.7.3, 03-Feb-2024
+==========================
+ - Don't send fault cleared for ZC.A.02 if the warning is disabled.
+ - On fault clear, deregister fault even if activity update fails.
+ - Don't send problem alert if activity update fails on fault clear.
+ - Set scheduled start and end dates when creating a work order.
+ - Optionally log full HTTP request and response bodies at INFO level.
+ - Retry any request on server error, i.e. HTTP status code >= 500.
+ - Wait for 5 seconds after app startup before reporting reader faults.
+
+Version 1.7.2, 12-Oct-2023
+==========================
+ - When processing a fault, take no further action if there is already an
+   open WO for the device.
+ - Include the CLASSID stanza in the work order creation request payload.
+ - Pad numeric error codes to 2 digits.
+
+Version 1.7.1, 06-Oct-2023
+==========================
+ - Catch WorkOrderAuthorizationException when creating an activity.
+ - When creating a work order, set DEPARTMENTCODE to SALIK-MAINT, and specify
+   the fault code as SERVICEPROBLEMCODE within the CallCenterDetail stanza.
+
+Version 1.7, 22-Sep-2023
+========================
+ - Integrate with HxGN EAM maintenance management system (DXBZC-71).
+ - Don't process tags until blacklist has been loaded (DXBZC-70).
+ - Automatically clear UPS faults after a defined period (DXBZC-69).
+ - Report actual number of image captures, not capture attempts (DXBZC-68).
+ - Don't share blacklist between modules (DXBZC-67).
+ - Clear image save fault on shoulder after one successful save (DXBZC-57).
+ - Associate UPS faults with the relevant UPS unit (DXBZC-5).
+ - Update reader driver to support new readers.
+ - Improve efficiency of blacklist load from disk.
+ - Report 6 scanner field states instead of 3.
+ - Allow for rounding when checking tag timestamp.
+
+Version 1.6.1, 16-Jun-2022
+==========================
+ - Don't send duplicate INFs for repeated invalid tag reads (DXBZC-60).
+
+Version 1.6, 14-May-2022
+========================
+ - Show trip message and image transfer status in GUI (DXBZC-64).
+ - Send unchargeable trips as informational (DXBZC-63).
+ - Generate event for unsolicited reader fault reports (DXBZC-62).
+ - Generate event for additional UPS error codes (DXBPTL-29).
+ - Downgrade severity of secondary scanner events (DXBPTL-28).
+ - Generate event for consecutive correlated unseen tags (DXBPTL-25).
+ - Reduce image purge impact (DXBZC-61, IR#27636).
+ - Implement CRC check on received tag numbers (DXBZC-60).
+ - Pull images from cameras instead of using FTP (DXBZC-59).
+ - Handle camera error codes greater than 63 (DXBPTL-23, IR#27853).
+ - Generate event on image move failure (DXBZC-57, DXBPTL-22, IR#27961).
+ - Improve failover mechanism (DXBZC-54, DXBPTL-21, IR#27970).
+ - Clear scanner recv buffer on disconnect (DXBZC-56, DXBPTL-15, IR#24593).
+ - Use tag detection time for flushed tag trips (DXBZC-53, DXBPTL-9).
+
+
+Version 1.5, 07-May-2020
+========================
+ - framework: Use TCP keepalive to detect broken connections (DXBZC-48).
+ - m6drv: Clear reader config fault after successful verification (DXBZC-47).
+ - tagdetector: Fix soft reboot mechanism via zcReaderReboot (DXBZC-46).
+ - jaicam: Fix memory leak, and add events for one-time errors (DXBZC-44).
+ - bldownload: Keep blacklist after update - might be in use (DXBZC-42).
+ - orchestrator: Set ticks at SOV to avoid ID/name clashes (DXBZC-41).
+ - tagdetector: Choose oldest tag based on time since first seen (DXBZC-39).
+ - rtdccomms: Add tick numbers to logged trip details.
+ - imgpurge: Purge symlinks as well as regular files.
+ - childmgr: Fix config parsing bug.
+ - jaimgr: Fix log message.
+ - Config etc:
+     . Add zcCheckReaderPerformance script and associated cron job.
+     . Add zcClone script to configure newly-deployed ZC node.
+     . Add cron config file to set run time of daily cron job.
+     . Add network config file for Salik DNS configuration.
+     . Add symlink from /home/enuser/data to /data.
+     . Enable ntpd and xinetd services.
+     . Update TEST site config to work with ZC-Test-Harness.
+     . Don't bother with journal.
+
+
+Version 1.4, 20-Aug-2019
+========================
+ - tagdetector: New centre-of-gravity correlation algorithm (DXBZC-39).
+ - lms511/lms511fields: Keep sending start cmd until running (DXBZC-40).
+ - jaicam/lms511/lms511fields/rtdccomms: Fix TCP connection logic.
+ - imgpurge: Use readdir function instead of deprecated readdir_r.
+ - Define _DEFAULT_SOURCE instead of the deprecated _BSD_SOURCE.
+ - Remove legacy replay module.
+ - Monitoring GUI support:
+    . Report each scanner field change, newly seen tag, and image move.
+    . Report SOV, EOV, trip type and vehicle dimensions for each trip.
+    . Include timestamp with device state updates.
+    . Ensure reader state update is sent at startup.
+    . Send "erratic" state for readers when appropriate.
+ - Config:
+    . Add config for production sites and TEST site.
+    . Remove legacy-to-PhaseIV config generator.
+    . Run configure-and-run.sh as root to set reader interface MAC
+      address, so that salik user does not need sudo privileges.
+    . Update primary NTP server IP address.
+    . Add vsftpd.conf, to allow cameras to send images to ZC.
+    . Add links to auto-start NodeManager service and logrotate timer.
+
+
+Version 1.3, 25-Apr-2019
+========================
+ - tagdetector: Set arcstask env var at reader driver restart (DXBZC-35).
+ - Remove support for 'auxiliary' scanners, which were never used.
+ - Delete 'deprecated' directory.
+
+
+Version 1.2, 19-Mar-2019
+========================
+ - Support migration of legacy sites (RTDC connection lapses when idle):
+    . orchestrator: Optionally send heartbeats to rtdccomms (DXBZC-34).
+    . rtdccomms: Use std TCP socket instead of 0MQ STREAM (DXBZC-34).
+    . rtdccomms: Make heartbeating configurable (DXBZC-34).
+    . rtdccomms: Add devices zc1a and zc1b as pseudonyms for ZCA/ZCB.
+    . imgserver: Fix handling of images with old-format filenames.
+    . imgpurge: Don't delete legacy archive directories.
+ - Finalise config generation scripts.
+ - Improve log messages relating to scanner adjacent field checks.
+ - Initialise camera and reader states to OK on startup.
+ - Config changes:
+    . Make log files owned by salik and world-readable.
+    . Redirect root emails to Grp-TECH-Test.
+ - Extensive changes to the Toll Zone Manager GUI application.
+
+
+Version 1.1, 12-Dec-2018
+========================
+ - detector: Change default stuck high alert timeout to 1 hour.
+ - tagdetector:
+    . Change default minimum flush age to 1.1 seconds.
+    . Add flag to disable driver management, for testing purposes.
+    . Fix crash bug introduced by post-correlation duplicates fix.
+ - orchestrator: Change default minimum pre-SOV time to 50ms.
+ - lms511fields: Don't event on no-data disconnect if we reconnect OK.
+ - rtdcconn:
+    . Change default response timeout from 5 seconds to 30 seconds.
+    . Immediately attempt reconnect after timeout.
+    . Log Sent [msg] at informational level instead of Storing [msg].
+ - framework: Fix remoting updating to use DSA keys.
+ - config:
+    . Move location 18 config to Location1800 directory.
+    . Enable journal, coredumps, UDP access to syslog, VNC access.
+    . Create UPS log file.
+    . Set hardware clock to local time.
+    . Set log rotate time to 3AM.
+
+
+Version 1.0, 03-Oct-2018
+========================
+ - detector: Change default presence timer period to 16ms.
+ - tagdetector: Prevent duplicate trips from post-correlation tag reads.
+ - tagdetector: Use ztable interface so that tag ID zero is handled.
+ - orchestrator: Fix post-trigger camera lockout.
+ - rtdccomms: Generate ticks for location-level events, for uniqueness.
+ - config: Change repo host IP address to 10.10.10.49 and update url.
+
+
+Version 0.6, 12-Sep-2018
+========================
+ - Set min/max limits on time from pre-SOV to SOV.
+ - Add "waiting for data" state to lms511 module.
+ - Changes for camera state reporting:
+    . Clear "no data ready" state on disconnection.
+    . Report "no data ready" state as Faulty rather than Disconnected.
+    . Report individual latched errors rather than hexadecimal state.
+ - Fix generation of reader events when tagless trip event is disabled.
+ - Tweak logging of file moves.
+ - Compress logs older than 16 days; delete files older than 60 days.
+
+
+Version 0.5, 02-Sep-2018
+========================
+ - Fix issue delaying purge of aged tags.
+ - Add site failure event.
+ - Add event for repeated tagless trips (disabled by default).
+ - Add option to generate pre-SOVs within trips (enabled by default).
+ - Entry scanner initialisation sequence is now disabled by default.
+ - Classification algorithm ignores very small distance measurements.
+ - Don't start camera data ready timer if one is already running.
+ - Don't try to connect to camera on every trigger request.
+ - Update camera FTP cfg only if dest IP or format needs changing.
+ - Initialise camera reboot command properly.
+ - Flush the queue file write buffer after each write.
+ - Discard and emit a warning for zero-length message in host queue.
+ - Configure primary scanner height and lane width measurements.
+ - Fix module class in site 1802 scanner calibration tool config.
+ - Fix site 1802 reader IP addresses in rd.cfg.
+ - Delete logs older than 15 days.
+
+
+Version 0.4, 30-Jul-2018
+========================
+ - Fix rtdccomms segfault on failure to retrieve message from queue.
+ - Clear ZC event when reconnected to a previously known, failed peer.
+ - Camera "no data ready" event is now a failure rather than a warning.
+ - Split 'Z' event group into 16-char 'Z' (ZC) and 'U' (UPS) groups.
+ - Don't log EOV, duration, vehicle dims, etc for flushed tag trips.
+ - Log RTDC messages as soon as they are generated, not when sending.
+ - Tools/config/scripts:
+    . Added scannerHeightCalibration tool.
+    . zcKill takes site ID as parameter and prompts for confirmation.
+    . Set priority and core dump limits in NodeManager unit file.
+    . Added boot.local script to create RAM disk directory structure.
+    . Added after.local script to set reader bond MAC address on boot.
+    . ZC log file names now have .log extension.
+    . Add lane 8 cameras for loc 1802.
+    . Fix left shoulder secondary scanner lane IDs.
+
+
+Version 0.3, 01-Jul-2018
+========================
+ - Added generation of scanner event when a field is stuck high.
+ - Added event when no DATA_RDY is received from a triggered camera.
+ - Scanner fields now logged as text (e.g. AbC) rather than hex numeric.
+ - Added SOV time/EOV time/trip duration to logged final trip data.
+ - Added reboot commands for scanners and cameras.
+ - Removed legacy "transact"-style logging.
+ - Added config and scripts:
+    . /etc/hosts file for location 18
+    . .netrc file containing credentials for blacklist and repo hosts
+    . rsyslog config files for UPS and for ZC logs
+    . logrotate config file for ZC logs
+    . systemd unit file to auto-start NodeManager service on boot
+    . maintenance commands: zcPing, zcSites, zcKill, zcRebootScanner,
+      zcRebootCamera, zcRebootReader, zcRestartReaderDriver
+ 
+
+Version 0.2, 20-Jun-2018
+========================
+ - Added this changelog.
+ - Svn tag reported as version number if building from tagged source.
+ - Added Location 18 config.
+ - Throttle reporting of buffered tags to keep tick number <= 99.
+ - Fixed blacklist check.
+ - Redesigned heartbeating for child application monitoring.
+ - Handle multiple sites running on a node:
+    . Reader client and drivers must use different port ranges per site.
+    . Single RTDC comms module per node.
+    . Cameras FTP to site-specific directory, e.g. /data/images/1801.
+ - Improvements to event generation:
+    . Log device name to status code character mapping on startup.
+    . Send clear events for all devices on site startup.
+    . Generate event if initial connection to scanner fails.
+    . Configure TCP keep-alives to 30 seconds.
+    . Camera only attempts to connect to active node, never backup.
+ - Logging improvements:
+    . Log "Connected" on successful scanner connection.
+    . Change default logging level to INFO.
+
+
+Version 0.1, 07-Jun-2018
+========================
+ - Initial version.
+

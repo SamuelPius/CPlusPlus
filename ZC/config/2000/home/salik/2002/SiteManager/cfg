@@ -1,0 +1,42 @@
+//
+// Configuration for the Site Manager application - site 2002
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // orchestrator
+  {
+    class = "orchestrator",
+    frontCaptureMode = 2,
+    rearCaptureMode = 1,
+    speedMode = 1,
+    preSovDistance = 336,
+  },
+
+  // manager for interface applications
+  {
+    class = "childmgr",
+    autolaunch = (
+      [ "TagDetector",    ],
+      [ "VehicleDetector" ],
+      [ "CameraInterface" ],
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",
+    forParent = [ "GETBLACKLIST" ],
+    forChildren = (
+      {
+        child = "TagDetector",
+        types = [ "BLACKLIST" ],
+      },
+    ),
+  },
+)

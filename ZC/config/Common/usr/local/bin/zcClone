@@ -1,0 +1,73 @@
+#!/bin/bash
+
+# make sure a target machine was specified
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <destination>"
+  exit -1
+fi
+
+# if we're running the post-clone tasks
+if [ "$1" == "--post" ] ; then
+  # remove the host queue file
+  rm -f /home/salik/host.que
+
+  # update the host IP address in the reader config file(s)
+  awk -i inplace '/ IpAddress / \
+    { gsub("^#", ""); gsub("[0-9.]+", "'"$( zcRdrIpAddress )"'"); } \
+    { print; }' /home/salik/[0-9T][0-9E][0-9S][0-9T]/TagDetector/rd.cfg
+
+  # exit normally
+  exit 0
+fi
+
+# store the target machine name/IP address
+target=$1
+
+# make sure the target is pingable
+if ! ping -w 1 $target > /dev/null ; then
+  echo "$0: $target is unreachable"
+  exit -1
+fi
+
+# create the list of files and directories to clone - start with
+# the site directories
+FILES=$( ls -d ~salik/*/SiteManager | perl -pe 's/SiteManager\n/ /;' )
+
+# add the the NodeManager directory
+FILES="$FILES /home/salik/NodeManager/"
+
+# add the rest of the ZC file structure, software, scripts, etc
+FILES="$FILES /data/archive/"
+FILES="$FILES /home/salik/.netrc"
+FILES="$FILES /home/salik/bin/"
+FILES="$FILES /usr/local/bin/"
+FILES="$FILES /usr/local/lib/"
+
+# add the required OS configuration files
+FILES="$FILES /etc/cron.d/archiveNodeLog"
+FILES="$FILES /etc/cron.d/checkLog"
+FILES="$FILES /etc/cron.d/checkReaderPerformance"
+FILES="$FILES /etc/cron.daily/zc"
+FILES="$FILES /etc/hosts"
+FILES="$FILES /etc/logrotate.d/zc.lr"
+FILES="$FILES /etc/rsyslog.conf"
+FILES="$FILES /etc/rsyslog.d/remote.conf"
+FILES="$FILES /etc/rsyslog.d/ups.conf"
+FILES="$FILES /etc/rsyslog.d/zc.conf"
+FILES="$FILES /etc/systemd/system/NodeManager.service"
+FILES="$FILES /etc/systemd/system/multi-user.target.wants/NodeManager.service"
+
+# tar the files, send to target, untar, perform post-clone tasks, and reboot
+echo "===="
+echo " Please enter the password for the $USER user on $target"
+echo " when prompted. The machine will reboot after cloning."
+echo ""
+echo " Please check ZC-Node.log on $target following the reboot"
+echo " and verify that the Node Manager application is running."
+echo "===="
+echo ""
+sudo tar -cPf- --ignore-failed-read --exclude="/data/archive/*" \
+  --exclude="/var/local/dumps/*" $FILES | \
+  ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" \
+  $target "sudo sh -c 'tar -xPf- && zcClone --post && reboot now'"
+

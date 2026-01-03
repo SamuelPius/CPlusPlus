@@ -1,0 +1,4 @@
+.CTopic p {
+  /* remove the first-line indent */
+  text-indent: 0;
+}

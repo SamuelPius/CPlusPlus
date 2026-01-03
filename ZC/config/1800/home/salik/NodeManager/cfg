@@ -1,0 +1,98 @@
+//
+// Configuration for the Node Manager application - location 18
+//
+
+
+// log level
+logLevel = "INFO"
+
+// priority
+priority = "HIGH"
+
+// modules
+modules = (
+
+  // RTDC communications
+  {
+    class = "rtdccomms",                // module class
+    location = "1800",                  // location
+    heartbeats = 300,                   // heartbeat interval, sec
+    eventCodes = (                      // map from site app to event code
+      { name = "1801/SiteManager", code =  9 },
+      { name = "1802/SiteManager", code = 10 },
+    ),
+  },
+
+  // HxGN EAM interface
+  {
+    class = "hexagon",
+    location = "1800",
+  },
+
+  // image server
+  {
+    class = "imgserver",                // module class
+    clustered = True,                   // check peer nodes for images?
+  },
+
+  // image purge
+  {
+    class = "imgpurge",                 // module class
+  },
+
+  // UPS manager
+  {
+    class = "upsmgr",                   // module class
+    units = {                           // map from unit ID to IP addr suffix
+      UPS1: ".58",
+      UPS2: ".59",
+    },
+  },
+
+  // blacklist downloader
+  {
+    class = "blacklist2",               // module class
+  },
+
+  // routing
+  {
+    class = "routing",                  // module class
+    forChildren = (                     // route blacklist to children
+      {
+        child = "ALL",
+        types = [ "BLACKLIST" ],
+      },
+    ),
+  },
+
+  // child manager
+  {
+    class = "childmgr",                 // module class
+    clustered = True,                   // clustered configuration? If true,
+                                        //   don't terminate if a child fails;
+                                        //   just send a CHILDSTATE message to
+                                        //   the cluster manager
+  },
+
+  // peer manager
+  {
+    class = "peermgr",                  // module class
+  },
+
+  // cluster manager
+  {
+    class = "clustermgr",               // module class
+    clusters = (                        // list of clustered child apps
+      {                                   // application 1
+        application = "1801/SiteManager",   // application identity
+        // args = NULL,                     // application arguments
+        // size = 2,                        // cluster size
+      },                                  // end of application 1
+      {                                   // application 2
+        application = "1802/SiteManager",   // application identity
+        // args = NULL,                     // application arguments
+        // size = 2,                        // cluster size
+      }                                   // end of application 2
+    ),                                  // end of list
+  }
+)

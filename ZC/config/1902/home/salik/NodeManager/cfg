@@ -1,0 +1,80 @@
+//
+// Configuration for the Node Manager application - location 1902
+//
+
+
+// log level
+logLevel = "INFO"
+
+// priority
+priority = "HIGH"
+
+// modules
+modules = (
+
+  // RTDC communications
+  {
+    class = "rtdccomms",
+    location = "1902",
+    eventCodes = (
+      { name = "1902/SiteManager", code = 9 },
+    ),
+  },
+
+  // HxGN EAM interface
+  {
+    class = "hexagon",
+    location = "1902",
+  },
+
+  // image server
+  {
+    class = "imgserver",
+    clustered = true,
+  },
+
+  // image purge
+  {
+    class = "imgpurge",
+  },
+
+  // UPS manager
+  {
+    class = "aegupsmgr",
+  },
+
+  // blacklist downloader
+  {
+    class = "blacklist2",
+  },
+
+  // routing
+  {
+    class = "routing",
+    forChildren = (
+      {
+        child = "ALL",
+        types = [ "BLACKLIST" ],
+      },
+    ),
+  },
+
+  // child manager
+  {
+    class = "childmgr",
+    clustered = true,
+  },
+
+  // peer manager
+  {
+    class = "peermgr",
+  },
+
+  // cluster manager
+  {
+    class = "clustermgr",
+    clusters = (
+      { application = "1902/SiteManager" },
+    ),
+  }
+)

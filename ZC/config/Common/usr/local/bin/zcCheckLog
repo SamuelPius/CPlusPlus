@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# if we have a command-line argument
+if [ "$#" -gt 0 ]; then
+  # site ID is the first argument
+  site="$1"
+else
+  # derive the site ID from our IP address
+  case $( zcIpAddress | cut -d. -f3 ) in
+    103) site="0201";;
+    104) site="0202";;
+    119) site="0901";;
+    120) site="0902";;
+    121) site="1001";;
+    122) site="1002";;
+    131) site="1501";;
+    132) site="1502";;
+    133) site="1601";;
+    134) site="1602";;
+    135) site="1701";;
+    136) site="1702";;
+    137) site="2601";;
+    138) site="2602";;
+    140) site="180" ;;
+    141) site="1901";;
+    142) site="1902";;
+    143) site="200" ;;
+    *)   site="TEST";;
+  esac
+fi
+
+# if a filename was specified
+if [ "$#" -gt 1 ]; then
+  # check the whole file
+  nice grep -E "Received request|PROBLEM:" "$2" | nice grep -v "Received request for $site"
+else
+  # otherwise tail the current ZC-Node.log
+  nice tail -2000 /var/log/ZC-Node.log | \
+    nice grep -E "$( date -d '1 minute ago' +T%H:%M ).*(Received request|PROBLEM:)" | \
+    nice grep -v "Received request for $site"
+fi
+

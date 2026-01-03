@@ -1,0 +1,44 @@
+#!/bin/bash
+
+#
+# Archive a log file.
+#
+
+ARCHIVE_USER=archive
+ARCHIVE_SERVER=10.10.10.49
+
+# make sure filename was specified
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <filename>"
+  exit -1
+fi
+
+# check for a compressed file
+srcfile=$1
+filename=$( basename $srcfile )
+ext=
+if [[ $filename =~ \.gz$ ]]; then
+  ext=.gz
+  filename=${filename%.gz}
+fi
+
+# make sure the filename ends with a datestamp
+if [[ ! $filename =~ [0-9]{8}$ ]]; then
+  echo "$0: filename must end with datestamp YYYYMMDD"
+  exit -2
+fi
+
+# make sure the file exists and is readable
+if [ ! -r $srcfile ]; then
+  echo "$0: $srcfile does not exist or is not readable"
+  exit -3
+fi
+
+# make sure the required directory exists on the archive server
+path=${filename:(-8):4}/${filename:(-4):2}/${filename:(-2)}
+ssh $ARCHIVE_USER@$ARCHIVE_SERVER "mkdir -p $path"
+
+# copy the file to the archive server
+dstfile=$path/${filename::(-8)}$( zcIpAddress )$ext
+scp -q -o "StrictHostKeyChecking=no" $srcfile $ARCHIVE_USER@$ARCHIVE_SERVER:$dstfile
+

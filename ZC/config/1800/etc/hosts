@@ -1,0 +1,31 @@
+#
+# hosts         This file describes a number of hostname-to-address
+#               mappings for the TCP/IP subsystem.  It is mostly
+#               used at boot time, when no name servers are running.
+#               On small systems, this file can be used instead of a
+#               "named" name server.
+# Syntax:
+#    
+# IP-Address  Full-Qualified-Hostname  Short-Hostname
+#
+
+127.0.0.1       localhost
+
+# ZCA
+192.168.2.1     ZCA
+172.16.140.50   ZCA-MAIN
+172.16.140.137  ZCA-RDR
+172.16.140.203  ZCA-ETH0
+
+# ZCB
+192.168.2.2     ZCB
+172.16.140.51   ZCB-MAIN
+172.16.140.139  ZCB-RDR
+172.16.140.204  ZCB-ETH0
+
+# RTDC
+10.10.75.50     RTDC
+
+# blacklist host
+10.10.74.115    BLHOST
+

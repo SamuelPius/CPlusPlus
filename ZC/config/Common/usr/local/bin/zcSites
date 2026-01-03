@@ -1,0 +1,4 @@
+#!/bin/bash
+
+pgrep -af -u salik SiteManager | perl -ne '/(\d+|TEST)\/SiteManager/ && print $1, "\n"'
+

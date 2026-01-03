@@ -1,0 +1,280 @@
+//
+// Configuration for the Vehicle Detector application - site 1802
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // vehicle detector
+  {
+    class = "detector",                 // module class
+    lanes = 8,                          // number of travel lanes
+    leftShoulder = True,                // left shoulder lane exists
+    rightShoulder = True,               // right shoulder lane exists
+  },
+
+  // left shoulder primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 0,                           // lane ID
+    addr = "172.16.140.102",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 623,                       // scanner height, cm
+    laneWidth = 200,                    // lane width, cm
+  },
+
+  // left shoulder secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 0,                           // lane ID
+    addr = "172.16.140.101",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+    checkInterval = 900,                // no data check interval 15 mins
+  },
+
+  // lane 1 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 1,                           // lane ID
+    addr = "172.16.140.103",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 623,                       // scanner height, cm
+    laneWidth = 360,                    // lane width, cm
+  },
+
+  // lane 12 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 12,                          // lane ID
+    addr = "172.16.140.104",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 623,                       // scanner height, cm
+    laneWidth = 355,                    // lane width, cm
+  },
+
+  // lane 12 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 12,                          // lane ID
+    addr = "172.16.140.105",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 2 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 2,                           // lane ID
+    addr = "172.16.140.106",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 622,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 23 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 23,                          // lane ID
+    addr = "172.16.140.107",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 625,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 23 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 23,                          // lane ID
+    addr = "172.16.140.108",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 3 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 3,                           // lane ID
+    addr = "172.16.140.109",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 626,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 34 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 34,                          // lane ID
+    addr = "172.16.140.110",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 626,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 34 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 34,                          // lane ID
+    addr = "172.16.140.111",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 4 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 4,                           // lane ID
+    addr = "172.16.140.112",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 627,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 45 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 45,                          // lane ID
+    addr = "172.16.140.113",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 625,                       // scanner height, cm
+    laneWidth = 348,                    // lane width, cm
+  },
+
+  // lane 45 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 45,                          // lane ID
+    addr = "172.16.140.114",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 5 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 5,                           // lane ID
+    addr = "172.16.140.115",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 627,                       // scanner height, cm
+    laneWidth = 345,                    // lane width, cm
+  },
+
+  // lane 56 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 56,                          // lane ID
+    addr = "172.16.140.116",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 624,                       // scanner height, cm
+    laneWidth = 348,                    // lane width, cm
+  },
+
+  // lane 56 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 56,                          // lane ID
+    addr = "172.16.140.117",             // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 6 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 6,                           // lane ID
+    addr = "172.16.140.118",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 625,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 67 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 67,                          // lane ID
+    addr = "172.16.140.119",             // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 624,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 67 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 67,                          // lane ID
+    addr = "172.16.140.120",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 7 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 7,                           // lane ID
+    addr = "172.16.140.121",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 623,                       // scanner height, cm
+    laneWidth = 350,                    // lane width, cm
+  },
+
+  // lane 78 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 78,                          // lane ID
+    addr = "172.16.140.122",             // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 624,                       // scanner height, cm
+    laneWidth = 345,                    // lane width, cm
+  },
+
+  // lane 78 secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 78,                          // lane ID
+    addr = "172.16.140.123",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+  },
+
+  // lane 8 primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 8,                           // lane ID
+    addr = "172.16.140.124",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 622,                       // scanner height, cm
+    laneWidth = 340,                    // lane width, cm
+  },
+
+  // right shoulder primary scanner (SOV/EOV/measurement/rear camera trigger)
+  {
+    class = "lms511",                   // module class
+    lane = 99,                          // lane ID
+    addr = "172.16.140.125",            // scanner IP address
+    sendFields = true,                  // send digital output fields
+    activeLow = true,                   // digital outputs are active low
+    height = 622,                       // scanner height, cm
+    laneWidth = 160,                    // lane width, cm
+  },
+
+  // right shoulder secondary scanner (speed/front camera trigger)
+  {
+    class = "lms511fields",             // module class
+    lane = 99,                          // lane ID
+    addr = "172.16.140.126",            // scanner IP address
+    activeLow = true,                   // digital outputs are active low
+    checkInterval = 900,                // no data check interval 15 mins
+  }
+)

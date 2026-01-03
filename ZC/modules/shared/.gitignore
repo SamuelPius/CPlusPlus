@@ -1,0 +1,2 @@
+# don't ignore the entrypoints source file in here!
+!entrypoints.c

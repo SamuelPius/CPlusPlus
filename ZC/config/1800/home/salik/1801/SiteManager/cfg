@@ -1,0 +1,51 @@
+//
+// Configuration for the Site Manager application - site 1801
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // orchestrator
+  {
+    class = "orchestrator",             // module class
+    frontCaptureMode = 2,               // front image capture mode:
+                                        //   0: No front images
+                                        //   1: Capture on SOV
+                                        //   2: Final pre-SOV image
+                                        //   3: All pre-SOV images
+    rearCaptureMode = 1,                // rear image capture mode:
+                                        //   0: No rear images
+                                        //   1: Capture on EOV
+    speedMode = 1,                      // speed computation mode
+                                        //   0: No speed computation
+                                        //   1: Pre-SOV to SOV
+                                        //   2: SOV to intra-trip
+    preSovDistance = 240,               // pre-SOV to SOV distance, cm
+  },
+
+  // manager for interface applications
+  {
+    class = "childmgr",                 // module class
+    autolaunch = (                      // children to launch at startup
+      [ "TagDetector",    ],            // \
+      [ "VehicleDetector" ],            //  |- device interface apps
+      [ "CameraInterface" ]             // /
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",                  // module class
+    forParent = [ "GETBLACKLIST" ], // route blacklist request to parent
+    forChildren = (                     // route blacklist to Tag Detector
+      {
+        child = "TagDetector",
+        types = [ "BLACKLIST" ],
+      },
+    ),
+  },
+)

@@ -1,0 +1,6 @@
+# don't ignore *.d in config - these are all OS directories such as
+# /etc/init.d, /etc/cron.d, etc
+!*.d
+
+# don't ignore bin - we have scripts in /usr/local/bin
+!bin

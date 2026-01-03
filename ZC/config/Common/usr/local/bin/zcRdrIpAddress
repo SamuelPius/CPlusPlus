@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# find the IP address of the reader interface
+zcIfIpAddress "rdr|bond2"
+

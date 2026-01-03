@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{4E27A2CC-C355-4B45-97D2-6932B3280862}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>.;..\cs;$(IncludePath)</IncludePath>
+    <OutDir>$(ProjectDir)Win$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Win$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>.;..\cs;$(IncludePath)</IncludePath>
+    <OutDir>$(ProjectDir)Win$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Win$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\m6drv.c" />
+    <ClCompile Include="src\mpi6000_bitstreams.c" />
+    <ClCompile Include="src\mpi6000_bytestrings.c" />
+    <ClCompile Include="src\mpi6000_client.c" />
+    <ClCompile Include="src\mpi6000_console.c" />
+    <ClCompile Include="src\mpi6000_diagnosticinterface.c" />
+    <ClCompile Include="src\mpi6000_driver.c" />
+    <ClCompile Include="src\mpi6000_eventcounters.c" />
+    <ClCompile Include="src\mpi6000_events.c" />
+    <ClCompile Include="src\mpi6000_faults.c" />
+    <ClCompile Include="src\mpi6000_firmwaredownload.c" />
+    <ClCompile Include="src\mpi6000_groupinterface.c" />
+    <ClCompile Include="src\mpi6000_host.c" />
+    <ClCompile Include="src\mpi6000_interface.c" />
+    <ClCompile Include="src\mpi6000_lists.c" />
+    <ClCompile Include="src\mpi6000_memory.c" />
+    <ClCompile Include="src\mpi6000_modecommand.c" />
+    <ClCompile Include="src\mpi6000_msgs.c" />
+    <ClCompile Include="src\mpi6000_queues.c" />
+    <ClCompile Include="src\mpi6000_rftransceiver.c" />
+    <ClCompile Include="src\mpi6000_serialtransport.c" />
+    <ClCompile Include="src\mpi6000_stacks.c" />
+    <ClCompile Include="src\mpi6000_support.c" />
+    <ClCompile Include="src\mpi6000_systeminterface.c" />
+    <ClCompile Include="src\mpi6000_tagconfiguration.c" />
+    <ClCompile Include="src\mpi6000_tagtransaction.c" />
+    <ClCompile Include="src\mpi6000_timers.c" />
+    <ClCompile Include="src\mpi6000_udptransport.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="mpi6000_client.h" />
+    <ClInclude Include="src\mpi6000_bitstreams.h" />
+    <ClInclude Include="src\mpi6000_bytestrings.h" />
+    <ClInclude Include="src\mpi6000_console.h" />
+    <ClInclude Include="src\mpi6000_diagnosticinterface.h" />
+    <ClInclude Include="src\mpi6000_downloadablecontroller.h" />
+    <ClInclude Include="src\mpi6000_eventcounters.h" />
+    <ClInclude Include="src\mpi6000_events.h" />
+    <ClInclude Include="src\mpi6000_faults.h" />
+    <ClInclude Include="src\mpi6000_firmwaredownload.h" />
+    <ClInclude Include="src\mpi6000_groupinterface.h" />
+    <ClInclude Include="src\mpi6000_host.h" />
+    <ClInclude Include="src\mpi6000_hostinterface.h" />
+    <ClInclude Include="src\mpi6000_interface.h" />
+    <ClInclude Include="src\mpi6000_ITransport.h" />
+    <ClInclude Include="src\mpi6000_lists.h" />
+    <ClInclude Include="src\mpi6000_memory.h" />
+    <ClInclude Include="src\mpi6000_modecommand.h" />
+    <ClInclude Include="src\mpi6000_msgs.h" />
+    <ClInclude Include="src\mpi6000_payload.h" />
+    <ClInclude Include="src\mpi6000_queues.h" />
+    <ClInclude Include="src\mpi6000_rftransceiver.h" />
+    <ClInclude Include="src\mpi6000_serialtransport.h" />
+    <ClInclude Include="src\mpi6000_stacks.h" />
+    <ClInclude Include="src\mpi6000_systeminterface.h" />
+    <ClInclude Include="src\mpi6000_tagconfiguration.h" />
+    <ClInclude Include="src\mpi6000_tagtransaction.h" />
+    <ClInclude Include="src\mpi6000_timers.h" />
+    <ClInclude Include="src\mpi6000_udptransport.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\cs\cs.vcxproj">
+      <Project>{fb8624cb-4846-413c-b5d4-67843b5678d3}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

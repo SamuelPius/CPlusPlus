@@ -1,0 +1,43 @@
+//
+// Configuration for the Site Manager application - site TEST
+//
+
+
+// log level
+logLevel = "INFO"
+
+// modules
+modules = (
+
+  // orchestrator
+  {
+    class = "orchestrator",             // module class
+    frontCaptureMode = 2,               // final pre-SOV image
+    rearCaptureMode = 1,                // capture rear images on EOV
+    speedMode = 1,                      // pre-SOV to SOV speed computation
+    preSovDistance = 240,               // pre-SOV to SOV distance, cm
+    heartbeats = 300,                   // heartbeat interval, sec
+  },
+
+  // manager for interface applications
+  {
+    class = "childmgr",                 // module class
+    autolaunch = (                      // children to launch at startup
+      [ "TagDetector",    ],            // \
+      [ "VehicleDetector" ],            //  |- device interface apps
+      [ "CameraInterface" ]             // /
+    ),
+  },
+
+  // routing
+  {
+    class = "routing",                  // module class
+    forParent = [ "GETBLACKLIST" ], // route blacklist request to parent
+    forChildren = (                     // route blacklist to Tag Detector
+      {
+        child = "TagDetector",
+        types = [ "BLACKLIST" ],
+      },
+    ),
+  },
+)

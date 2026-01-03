@@ -1,0 +1,6 @@
+# ignore all HTML files
+*.html
+
+# ignore all subdirectories, apart from cfg
+*/
+!cfg/

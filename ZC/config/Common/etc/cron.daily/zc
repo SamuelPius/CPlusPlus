@@ -1,0 +1,12 @@
+#!/bin/bash
+
+#
+# Zone Controller daily jobs
+#
+
+# delete all rotated ZC log files older than 60 days
+find /var/log -maxdepth 1 -name "ZC-????.log-*" -mtime +60 -delete -print | sed -e 's/^/Deleted /;'
+
+# compress rotated but uncompressed ZC log files older than 16 days
+find /var/log -maxdepth 1 -name "ZC-????.log-????????" -mtime +16 -exec gzip {} + -print | sed -e 's/^/Compressed /;'
+

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# find the IP address of the main interface
+zcIfIpAddress "main|bond0"
+
